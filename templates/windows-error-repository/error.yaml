@@ -1,0 +1,9 @@
+code: "0x00000000"
+symbol: "REPLACE_WITH_SYMBOL"
+title: "REPLACE WITH WINDOWS ERROR TITLE"
+frameworkVersion: "0.1.0"
+repository: "https://github.com/Windows-Errors/REPLACE_ME"
+evidenceContract: "evidence/README.md"
+status: "draft"
+cases:
+  - path: "cases/README.md"

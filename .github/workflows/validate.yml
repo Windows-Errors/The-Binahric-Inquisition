@@ -1,0 +1,23 @@
+name: Validate Windows-Errors framework
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render platform packages
+        shell: pwsh
+        run: ./scripts/render-platform-packages.ps1
+      - name: Validate manifests, links, routing, and portability
+        shell: pwsh
+        run: ./scripts/validate-all.ps1
+      - name: Run functional investigation tests
+        shell: pwsh
+        run: ./scripts/run-functional-tests.ps1
+      - name: Scan credentials without printing values
+        shell: pwsh
+        run: ./scripts/scan-credentials.ps1 -ScanRoot @((Get-Location).Path) -GitRepository @((Get-Location).Path)

@@ -1,0 +1,6 @@
+{
+  "error": "0x800F081F",
+  "symbol": "CBS_E_SOURCE_MISSING",
+  "package": "Microsoft-Windows-Example-FOD-Package~amd64~~1.0.0.0",
+  "evidence": ["CBS.log", "DISM.log"]
+}

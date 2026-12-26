@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["source", "destination", "size", "sha256", "collectedAt", "redacted"],
+  "properties": {
+    "source": {"type": "string"},
+    "destination": {"type": "string"},
+    "size": {"type": "integer", "minimum": 0},
+    "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+    "collectedAt": {"type": "string"},
+    "redacted": {"type": "boolean"}
+  }
+}

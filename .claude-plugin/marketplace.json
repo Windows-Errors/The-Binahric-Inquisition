@@ -1,0 +1,14 @@
+{
+  "name": "windows-errors",
+  "owner": {
+    "name": "Windows-Errors"
+  },
+  "plugins": [
+    {
+      "name": "windows-update-recovery",
+      "source": "./plugins/windows-update-recovery",
+      "description": "Evidence-first Windows error investigation with exact identity routing, nested source forensics, and independent recovery verification.",
+      "version": "0.1.0"
+    }
+  ]
+}

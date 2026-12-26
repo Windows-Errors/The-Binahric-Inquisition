@@ -1,0 +1,15 @@
+{
+  "$schema": "./error-catalog.schema.json",
+  "catalogVersion": "0.1.0",
+  "organization": "Windows-Errors",
+  "errors": [
+    {
+      "code": "0x800F081F",
+      "symbol": "CBS_E_SOURCE_MISSING",
+      "repository": "https://github.com/Windows-Errors/0x800F081F-CBS_E_SOURCE_MISSING",
+      "status": "active",
+      "minimumFrameworkVersion": "0.1.0",
+      "primarySkills": ["windows-error-triage", "nested-source-forensics", "recovery-verification"]
+    }
+  ]
+}

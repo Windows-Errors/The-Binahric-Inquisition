@@ -1,0 +1,25 @@
+# Build and scan output
+build/
+dist/
+reports/
+scan-output/
+*.tmp
+*.bak
+
+# Local machine state
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Windows artifacts that do not belong in the master repository
+*.evtx
+*.etl
+*.cab
+*.msu
+*.wim
+*.esd
+*.iso
+

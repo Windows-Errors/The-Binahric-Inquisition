@@ -1,0 +1,30 @@
+{
+  "frameworkVersion": "0.1.0",
+  "skills": [
+    {
+      "name": "windows-error-triage",
+      "description": "Route and diagnose an exact Windows error identity from evidence before proposing recovery.",
+      "source": "methodology/windows-error-triage.md"
+    },
+    {
+      "name": "nested-source-forensics",
+      "description": "Match exact CBS package identities through nested update containers without modifying live servicing state.",
+      "source": "methodology/nested-source-forensics.md"
+    },
+    {
+      "name": "recovery-verification",
+      "description": "Separate accepted, staged, committed, healthy, and complete Windows recovery milestones.",
+      "source": "methodology/recovery-verification.md"
+    },
+    {
+      "name": "evidence-bundle",
+      "description": "Create compact evidence packets with provenance, hashes, redaction, and failed-approach records.",
+      "source": "methodology/evidence-bundle.md"
+    },
+    {
+      "name": "error-routing",
+      "description": "Route investigations by exact HRESULT and symbolic identifier to the correct error repository.",
+      "source": "methodology/error-routing.md"
+    }
+  ]
+}

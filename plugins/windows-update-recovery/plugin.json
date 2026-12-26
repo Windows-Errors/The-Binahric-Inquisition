@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "windows-update-recovery",
+  "version": "0.1.0",
+  "description": "Evidence-first Windows error investigation with exact identity routing, nested source forensics, and independent recovery verification.",
+  "author": {
+    "name": "Windows-Errors",
+    "url": "https://github.com/Windows-Errors"
+  },
+  "repository": "https://github.com/Windows-Errors/plugins",
+  "license": "MIT",
+  "keywords": [
+    "windows",
+    "cbs",
+    "dism",
+    "windows-update",
+    "evidence",
+    "diagnostics"
+  ]
+}

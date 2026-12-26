@@ -1,0 +1,22 @@
+name: Evidence-backed report
+description: Report a case with exact error identity and reproducible evidence.
+body:
+  - type: input
+    id: error
+    attributes:
+      label: Exact error code and symbol
+      placeholder: 0x00000000 - SYMBOL
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence paths, timestamps, and hashes
+    validations:
+      required: true
+  - type: textarea
+    id: actions
+    attributes:
+      label: Actions and unsuccessful approaches
+    validations:
+      required: true
