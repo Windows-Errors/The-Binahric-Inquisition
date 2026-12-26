@@ -13,6 +13,15 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Search tools use exit code 1 for a valid search with no matches.
+$PSNativeCommandUseErrorActionPreference = $false
+
+function Assert-SearchExitCode([int]$Code, [string]$Operation) {
+    if ($Code -ne 0 -and $Code -ne 1) {
+        throw "$Operation failed (exit $Code); scan results are incomplete."
+    }
+    $global:LASTEXITCODE = 0
+}
 $patterns = @(
     '(?i)(?:ghp_|gho_|ghs_|ghr_|ghu_)[A-Za-z0-9_]{20,}',
     '(?i)github_pat_[A-Za-z0-9_]{20,}',
@@ -46,7 +55,9 @@ foreach ($root in $ScanRoot | Select-Object -Unique) {
     if (-not (Test-Path -LiteralPath $root)) { Add-Finding 'missing-scan-root' $root 'Root did not exist'; continue }
     $glob = '*.{txt,log,json,xml,csv,yaml,yml,md,ps1,psm1,psd1,cmd,bat,ini,config,mum,manifest,reg,env,properties,toml}'
     $matches = @(& rg -l -I --hidden --no-ignore --glob '!*.git/objects/**' --glob '!node_modules/**' --glob '!packages/**' --glob $glob --pcre2 $combinedPattern $root 2>$null)
+    Assert-SearchExitCode $LASTEXITCODE 'Credential content search'
     $nameMatches = @(& rg -l -I --hidden --no-ignore --glob '!*.git/objects/**' --glob '*env*' --glob '*dump*' --glob '*export*' --glob '*credential*' --glob '*secret*' --glob '*token*' --pcre2 $combinedPattern $root 2>$null)
+    Assert-SearchExitCode $LASTEXITCODE 'Credential filename search'
     $allMatches = @($matches + $nameMatches | Select-Object -Unique)
     $scannedFiles += @(Get-ChildItem -LiteralPath $root -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\.git\\objects\\|\\node_modules\\|\\packages\\' }).Count
     foreach ($matchPath in $allMatches) { Add-Finding 'working-file' $matchPath 'Credential-like pattern matched; value withheld' 1 }
@@ -55,6 +66,7 @@ foreach ($root in $ScanRoot | Select-Object -Unique) {
 foreach ($repo in $GitRepository | Select-Object -Unique) {
     if (-not (Test-Path -LiteralPath (Join-Path $repo '.git'))) { Add-Finding 'missing-git-repository' $repo 'No .git directory'; continue }
     $commits = @(git -C $repo rev-list --all 2>$null)
+    if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate Git history; scan results are incomplete.' }
     $gitattributes = Join-Path $repo '.gitattributes'
     if (Test-Path -LiteralPath $gitattributes) {
         $lfsLines = @(Select-String -LiteralPath $gitattributes -Pattern 'filter=lfs' -ErrorAction SilentlyContinue)
@@ -67,17 +79,14 @@ foreach ($repo in $GitRepository | Select-Object -Unique) {
         Add-Finding 'git-lfs-unavailable' $repo 'git-lfs executable not installed; LFS pointer metadata was checked but hydrated LFS content could not be scanned' 1
     }
     foreach ($commit in $commits) {
-        $temp = Join-Path ([IO.Path]::GetTempPath()) ("windows-errors-secret-scan-{0}.txt" -f ([guid]::NewGuid()))
-        try {
-            git -C $repo grep -I -n -E $combinedPattern $commit -- 2>$null | Out-File -LiteralPath $temp -Encoding utf8
-            if (Test-Path -LiteralPath $temp) {
-                $lines = @(Get-Content -LiteralPath $temp -ErrorAction SilentlyContinue)
-                if ($lines.Count) {
-                    $paths = $lines | ForEach-Object { if ($_ -match '^[^:]+:[^:]+:([^:]+):') { $Matches[1] } else { '<historical-match>' } } | Select-Object -Unique
-                    Add-Finding 'git-history' ("{0}@{1}" -f $repo,$commit) ("Credential-like pattern in historical content; files={0}; values withheld" -f (($paths -join ', ') -replace '[^A-Za-z0-9_./\\ -]','_')) $lines.Count
-                }
-            }
-        } finally { Remove-Item -LiteralPath $temp -Force -ErrorAction SilentlyContinue }
+        # PCRE is required for the same inline flags and patterns used by ripgrep.
+        # File names only: never put matching credential values in logs or temp files.
+        $paths = @(git -C $repo grep -I -l -P -e $combinedPattern $commit -- 2>$null)
+        Assert-SearchExitCode $LASTEXITCODE 'Git history credential search'
+        if ($paths.Count) {
+            $filePaths = @($paths | ForEach-Object { $_ -replace '^[^:]+:', '' } | Select-Object -Unique)
+            Add-Finding 'git-history' ("{0}@{1}" -f $repo,$commit) ("Credential-like pattern in historical files; files={0}; values withheld" -f (($filePaths -join ', ') -replace '[^A-Za-z0-9_./\\ -]','_')) $filePaths.Count
+        }
     }
 }
 
