@@ -1,0 +1,213 @@
+{
+  "caseId": "synthetic-checkpoint-multiple-versions",
+  "transactions": [
+    {
+      "id": "checkpoint",
+      "errorCode": "0x800F081F",
+      "operation": "synthetic servicing transaction",
+      "context": {
+        "installedBuild": "26300.9974",
+        "servicingBuild": "26100.10068",
+        "targetBuild": "26300.10248",
+        "targetKB": "KB5135566"
+      },
+      "observations": [
+        {
+          "kind": "checkpoint-dependency",
+          "evidence": "Synthetic observation: checkpoint-dependency"
+        },
+        {
+          "kind": "feature-dependency",
+          "evidence": "Synthetic observation: feature-dependency"
+        },
+        {
+          "kind": "sfc-clean",
+          "evidence": "Synthetic observation: sfc-clean"
+        }
+      ],
+      "requests": [
+        {
+          "id": "baseline",
+          "identity": {
+            "kind": "package",
+            "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+            "token": "0000000000000000",
+            "architecture": "amd64",
+            "language": "neutral",
+            "version": "10.0.26100.1"
+          },
+          "artifactType": "manifest",
+          "artifactPath": "synthetic.mum",
+          "evidence": "Synthetic CBS fixture: baseline"
+        },
+        {
+          "id": "neutral",
+          "identity": {
+            "kind": "package",
+            "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+            "token": "0000000000000000",
+            "architecture": "amd64",
+            "language": "neutral",
+            "version": "10.0.26100.9750"
+          },
+          "artifactType": "manifest",
+          "artifactPath": "synthetic.mum",
+          "evidence": "Synthetic CBS fixture: neutral"
+        },
+        {
+          "id": "satellite",
+          "identity": {
+            "kind": "package",
+            "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+            "token": "0000000000000000",
+            "architecture": "wow64",
+            "language": "en-US",
+            "version": "10.0.26100.9750"
+          },
+          "artifactType": "manifest",
+          "artifactPath": "synthetic.mum",
+          "evidence": "Synthetic CBS fixture: satellite"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "errorCode": "0x800F0831",
+      "operation": "synthetic servicing transaction",
+      "context": {
+        "targetBuild": "26300.10253"
+      },
+      "observations": [],
+      "requests": [
+        {
+          "id": "baseline",
+          "identity": {
+            "kind": "package",
+            "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+            "token": "0000000000000000",
+            "architecture": "amd64",
+            "language": "neutral",
+            "version": "10.0.26100.1"
+          },
+          "artifactType": "manifest",
+          "artifactPath": "synthetic.mum",
+          "evidence": "Synthetic CBS fixture: baseline"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "older-member",
+      "identity": {
+        "kind": "package",
+        "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.1"
+      },
+      "artifactType": "manifest",
+      "artifactPath": "synthetic.mum",
+      "evidence": "Synthetic candidate inventory: older-member",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "synthetic.mum"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.1742",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "newer-wrong",
+      "identity": {
+        "kind": "package",
+        "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26300.10248"
+      },
+      "artifactType": "manifest",
+      "artifactPath": "synthetic.mum",
+      "evidence": "Synthetic candidate inventory: newer-wrong",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "synthetic.mum"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26300.10248",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "neutral-reference",
+      "identity": {
+        "kind": "package",
+        "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.9750"
+      },
+      "artifactType": "manifest",
+      "artifactPath": "synthetic.mum",
+      "evidence": "Synthetic candidate inventory: neutral-reference",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "metadata.mumx"
+      ],
+      "presence": "referenced",
+      "sourceBuild": "26100.9750"
+    },
+    {
+      "id": "satellite-member",
+      "identity": {
+        "kind": "package",
+        "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+        "token": "0000000000000000",
+        "architecture": "wow64",
+        "language": "en-US",
+        "version": "10.0.26100.9750"
+      },
+      "artifactType": "manifest",
+      "artifactPath": "synthetic.mum",
+      "evidence": "Synthetic candidate inventory: satellite-member",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "synthetic.mum"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.10013",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "id": "wrong-satellite",
+      "identity": {
+        "kind": "package",
+        "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+        "token": "0000000000000000",
+        "architecture": "wow64",
+        "language": "fr-FR",
+        "version": "10.0.26100.9750"
+      },
+      "artifactType": "manifest",
+      "artifactPath": "synthetic.mum",
+      "evidence": "Synthetic candidate inventory: wrong-satellite",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "synthetic.mum"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.10013",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

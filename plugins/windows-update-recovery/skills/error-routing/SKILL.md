@@ -3,7 +3,7 @@ name: error-routing
 description: Route investigations by exact HRESULT and symbolic identifier to the correct error repository.
 metadata:
   generated-from: methodology/error-routing.md
-  framework-version: 0.1.0
+  framework-version: 0.2.0
 ---
 
 # Error routing

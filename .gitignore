@@ -23,3 +23,6 @@ scan-output/
 *.esd
 *.iso
 
+# Python comparator cache
+__pycache__/
+*.pyc

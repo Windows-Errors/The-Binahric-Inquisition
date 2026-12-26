@@ -3,7 +3,7 @@ name: recovery-verification
 description: Separate accepted, staged, committed, healthy, and complete Windows recovery milestones.
 metadata:
   generated-from: methodology/recovery-verification.md
-  framework-version: 0.1.0
+  framework-version: 0.2.0
 ---
 
 # Recovery verification

@@ -11,3 +11,5 @@ Every release runs the following gates:
 7. Run `git diff --check` and the regression test suite.
 
 Windows servicing containers (CAB, MSU, WIM, ESD) are inventoried without decoding their binary payloads. ZIP, 7z, RAR, TAR, and GZ members are text-scanned, including nested archive member names. The report records this boundary explicitly.
+
+The CBS source-resolution regression suite runs with Python 3.9+ (standard library only): `python -B -m unittest discover -s tests -p test_cbs_source_resolution.py -v`. It checks multi-version identity matching, artifact representation, evidence gating, invalid input, and parity of distributed reference files. These tests do not verify live servicing outcomes.

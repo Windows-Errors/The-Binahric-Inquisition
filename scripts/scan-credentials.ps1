@@ -53,7 +53,7 @@ function Add-Finding([string]$kind, [string]$location, [string]$detail, [int]$co
 
 foreach ($root in $ScanRoot | Select-Object -Unique) {
     if (-not (Test-Path -LiteralPath $root)) { Add-Finding 'missing-scan-root' $root 'Root did not exist'; continue }
-    $glob = '*.{txt,log,json,xml,csv,yaml,yml,md,ps1,psm1,psd1,cmd,bat,ini,config,mum,manifest,reg,env,properties,toml}'
+    $glob = '*.{txt,log,json,xml,csv,yaml,yml,md,py,ps1,psm1,psd1,cmd,bat,ini,config,mum,manifest,reg,env,properties,toml}'
     $matches = @(& rg -l -I --hidden --no-ignore --glob '!*.git/objects/**' --glob '!node_modules/**' --glob '!packages/**' --glob $glob --pcre2 $combinedPattern $root 2>$null)
     Assert-SearchExitCode $LASTEXITCODE 'Credential content search'
     $nameMatches = @(& rg -l -I --hidden --no-ignore --glob '!*.git/objects/**' --glob '*env*' --glob '*dump*' --glob '*export*' --glob '*credential*' --glob '*secret*' --glob '*token*' --pcre2 $combinedPattern $root 2>$null)
@@ -102,7 +102,7 @@ foreach ($archive in $archives | Sort-Object FullName -Unique) {
     $entryPaths = @($list | Where-Object { $_ -like 'Path = *' } | ForEach-Object { $_.Substring(7) })
     $nested = @($entryPaths | Where-Object { $archiveExtensions -contains ([IO.Path]::GetExtension($_).ToLowerInvariant()) })
     if ($nested.Count) { Add-Finding 'nested-archive' $archive.FullName 'Archive contains nested archive members; member names recorded without content' $nested.Count }
-    $textMembers = @($entryPaths | Where-Object { $_ -match '(?i)\.(txt|log|json|xml|csv|yaml|yml|md|ps1|cmd|bat|ini|config|mum|manifest|env|properties|toml)$' } | Select-Object -First 100)
+    $textMembers = @($entryPaths | Where-Object { $_ -match '(?i)\.(txt|log|json|xml|csv|yaml|yml|md|py|ps1|cmd|bat|ini|config|mum|manifest|env|properties|toml)$' } | Select-Object -First 100)
     foreach ($member in $textMembers) {
         $scannedArchiveMembers++
         $temp = Join-Path ([IO.Path]::GetTempPath()) ("windows-errors-archive-scan-{0}.txt" -f ([guid]::NewGuid()))

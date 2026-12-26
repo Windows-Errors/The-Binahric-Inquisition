@@ -36,7 +36,7 @@ $referencesSource = Join-Path $sourceRoot 'references'
 $referencesDestination = Join-Path $pluginRoot 'references'
 if (Test-Path -LiteralPath $referencesSource) {
     New-Item -ItemType Directory -Path $referencesDestination -Force | Out-Null
-    Get-ChildItem -LiteralPath $referencesSource -File -Recurse | ForEach-Object {
+    Get-ChildItem -LiteralPath $referencesSource -File -Recurse | Where-Object { $_.Extension -ne '.pyc' -and $_.DirectoryName -notmatch '[/\\]__pycache__(?:[/\\]|$)' } | ForEach-Object {
         $relative = $_.FullName.Substring($referencesSource.Length).TrimStart('\')
         $destination = Join-Path $referencesDestination $relative
         New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null

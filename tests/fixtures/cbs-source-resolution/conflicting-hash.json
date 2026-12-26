@@ -1,0 +1,76 @@
+{
+  "caseId": "synthetic-conflicting-hash",
+  "transactions": [
+    {
+      "id": "conflict",
+      "errorCode": "0x800F081F",
+      "operation": "synthetic servicing transaction",
+      "context": {},
+      "observations": [],
+      "requests": [
+        {
+          "id": "manifest",
+          "identity": {
+            "kind": "package",
+            "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+            "token": "0000000000000000",
+            "architecture": "amd64",
+            "language": "neutral",
+            "version": "10.0.26100.1"
+          },
+          "artifactType": "manifest",
+          "artifactPath": "synthetic.mum",
+          "evidence": "Synthetic CBS fixture: manifest"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "first",
+      "identity": {
+        "kind": "package",
+        "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.1"
+      },
+      "artifactType": "manifest",
+      "artifactPath": "synthetic.mum",
+      "evidence": "Synthetic candidate inventory: first",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "synthetic.mum"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.1742",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "second",
+      "identity": {
+        "kind": "package",
+        "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.1"
+      },
+      "artifactType": "manifest",
+      "artifactPath": "synthetic.mum",
+      "evidence": "Synthetic candidate inventory: second",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "synthetic.mum"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.10013",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

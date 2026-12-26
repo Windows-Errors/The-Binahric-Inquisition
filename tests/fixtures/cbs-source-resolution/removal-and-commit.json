@@ -1,0 +1,53 @@
+{
+  "caseId": "synthetic-removal-and-commit",
+  "transactions": [
+    {
+      "id": "remove-and-update",
+      "errorCode": "0x800F081F",
+      "operation": "synthetic servicing transaction",
+      "context": {},
+      "observations": [
+        {
+          "kind": "optional-feature-removed",
+          "evidence": "Synthetic observation: optional-feature-removed"
+        },
+        {
+          "kind": "update-committed",
+          "evidence": "Synthetic observation: update-committed"
+        },
+        {
+          "kind": "sfc-clean",
+          "evidence": "Synthetic observation: sfc-clean"
+        }
+      ],
+      "requests": []
+    },
+    {
+      "id": "later-health",
+      "errorCode": "0x800F0915",
+      "operation": "synthetic servicing transaction",
+      "context": {},
+      "observations": [
+        {
+          "kind": "store-corruption",
+          "evidence": "Synthetic observation: store-corruption"
+        }
+      ],
+      "requests": []
+    },
+    {
+      "id": "managed",
+      "errorCode": "0x800F081F",
+      "operation": "synthetic servicing transaction",
+      "context": {},
+      "observations": [
+        {
+          "kind": "managed-hotpatch",
+          "evidence": "Synthetic observation: managed-hotpatch"
+        }
+      ],
+      "requests": []
+    }
+  ],
+  "candidates": []
+}

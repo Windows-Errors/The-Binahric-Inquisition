@@ -3,7 +3,7 @@ name: nested-source-forensics
 description: Match exact CBS package identities through nested update containers without modifying live servicing state.
 metadata:
   generated-from: methodology/nested-source-forensics.md
-  framework-version: 0.1.0
+  framework-version: 0.2.0
 ---
 
 # Nested source forensics
@@ -27,4 +27,6 @@ candidate source
 7. Record the exact member path, size, hash, and extraction command.
 8. Do not mount read-write or write to the live servicing store.
 9. Treat an extracted member as evidence of availability, not proof of a supported repair source, until the source contract and post-reboot result support that conclusion.
+
+For multi-version investigations, use cbs-source-resolution to inventory each requested artifact and each candidate separately. Container build, target update build, servicing version and member identity version are not interchangeable.
 

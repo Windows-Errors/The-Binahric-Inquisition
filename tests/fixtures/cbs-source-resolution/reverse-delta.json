@@ -1,0 +1,162 @@
+{
+  "caseId": "synthetic-reverse-delta",
+  "transactions": [
+    {
+      "id": "restore",
+      "errorCode": "0x800F0915",
+      "operation": "synthetic servicing transaction",
+      "context": {
+        "installedBuild": "26300.10253",
+        "servicingBuild": "26100.10068"
+      },
+      "observations": [
+        {
+          "kind": "sfc-clean",
+          "evidence": "Synthetic observation: sfc-clean"
+        },
+        {
+          "kind": "store-corruption",
+          "evidence": "Synthetic observation: store-corruption"
+        }
+      ],
+      "requests": [
+        {
+          "id": "reverse",
+          "identity": {
+            "kind": "component",
+            "name": "Microsoft-Windows-Synthetic-SmbDirect",
+            "token": "0000000000000000",
+            "architecture": "amd64",
+            "language": "neutral",
+            "version": "10.0.26100.9818",
+            "componentSuffix": "0123456789abcdef"
+          },
+          "artifactType": "reverse-delta",
+          "artifactPath": "r/smbdirect.sys",
+          "evidence": "Synthetic CBS fixture: reverse"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "reverse-listed",
+      "identity": {
+        "kind": "component",
+        "name": "Microsoft-Windows-Synthetic-SmbDirect",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.9818",
+        "componentSuffix": "0123456789abcdef"
+      },
+      "artifactType": "reverse-delta",
+      "artifactPath": "r/smbdirect.sys",
+      "evidence": "Synthetic candidate inventory: reverse-listed",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "r/smbdirect.sys"
+      ],
+      "presence": "listed",
+      "sourceBuild": "26100.9818"
+    },
+    {
+      "id": "current-payload",
+      "identity": {
+        "kind": "component",
+        "name": "Microsoft-Windows-Synthetic-SmbDirect",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.9818",
+        "componentSuffix": "0123456789abcdef"
+      },
+      "artifactType": "payload",
+      "artifactPath": "smbdirect.sys",
+      "evidence": "Synthetic candidate inventory: current-payload",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "smbdirect.sys"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.9818",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "forward-delta",
+      "identity": {
+        "kind": "component",
+        "name": "Microsoft-Windows-Synthetic-SmbDirect",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.9818",
+        "componentSuffix": "0123456789abcdef"
+      },
+      "artifactType": "forward-delta",
+      "artifactPath": "f/smbdirect.sys",
+      "evidence": "Synthetic candidate inventory: forward-delta",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "f/smbdirect.sys"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.9818",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "wrong-suffix",
+      "identity": {
+        "kind": "component",
+        "name": "Microsoft-Windows-Synthetic-SmbDirect",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.9818",
+        "componentSuffix": "1111111111111111"
+      },
+      "artifactType": "reverse-delta",
+      "artifactPath": "r/smbdirect.sys",
+      "evidence": "Synthetic candidate inventory: wrong-suffix",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "r/smbdirect.sys"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.9818",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "wrong-version",
+      "identity": {
+        "kind": "component",
+        "name": "Microsoft-Windows-Synthetic-SmbDirect",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.10068",
+        "componentSuffix": "0123456789abcdef"
+      },
+      "artifactType": "reverse-delta",
+      "artifactPath": "r/smbdirect.sys",
+      "evidence": "Synthetic candidate inventory: wrong-version",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "r/smbdirect.sys"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.10068",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}
