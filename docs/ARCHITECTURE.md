@@ -1,4 +1,4 @@
-# Windows-Errors Plugin Architecture
+# The-Binahric-Inquisition Architecture
 
 The repository is the source of truth for a Windows error investigation framework. It separates reusable investigation behavior from error-specific evidence repositories and keeps platform packaging as a generated artifact.
 

@@ -1,6 +1,7 @@
-# Windows-Errors Plugins
+# The-Binahric-Inquisition
 
 Central distribution and methodology repository for the Windows-Errors organization.
+The repository is named **The-Binahric-Inquisition**; individual plugins retain their own identities.
 
 This repository is the source of truth for the reusable Windows error investigation framework. It produces native Codex and Claude Code packages, routes investigations by exact Windows error identity, and supplies a standardized template for individual error repositories.
 

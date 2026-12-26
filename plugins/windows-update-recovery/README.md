@@ -15,6 +15,6 @@ The source of truth is `../../source/`. Run the renderer after changing canonica
 Claude Code marketplace installation:
 
 ```text
-/plugin install windows-update-recovery@Windows-Errors
+/plugin install windows-update-recovery@The-Binahric-Inquisition
 ```
 
