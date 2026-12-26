@@ -1,5 +1,7 @@
 # The-Binahric-Inquisition
 
+![The Binahric Inquisition — Windows Errors](header.jpg)
+
 Within the sacred archives of the Windows-Errors order, every corruption is catalogued and every failure becomes forbidden knowledge. The Binahric Inquisition transforms these chronicles into specialized AI agents, plugins, and protocols for confronting machine corruption.
 
 Central distribution and methodology repository for the Windows-Errors organization.
