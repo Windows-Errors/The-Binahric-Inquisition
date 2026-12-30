@@ -3,7 +3,7 @@ name: evidence-bundle
 description: Create compact evidence packets with provenance, hashes, redaction, and failed-approach records.
 metadata:
   generated-from: methodology/evidence-bundle.md
-  framework-version: 0.1.0
+  framework-version: 0.2.0
 ---
 
 # Evidence bundles

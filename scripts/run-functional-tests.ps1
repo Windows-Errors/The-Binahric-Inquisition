@@ -16,7 +16,7 @@ $requiredTerms = @('confirmed facts','failure phase','unsuccessful approaches','
 foreach ($term in $requiredTerms) { if ($triage -notmatch [regex]::Escape($term)) { throw "Canonical triage methodology missing required term: $term" } }
 
 $pluginPath = Join-Path $RepositoryRoot 'plugins\windows-update-recovery'
-$requiredSkills = @('windows-error-triage','nested-source-forensics','recovery-verification','evidence-bundle','error-routing')
+$requiredSkills = @('windows-error-triage','nested-source-forensics','recovery-verification','evidence-bundle','error-routing','cbs-source-resolution')
 foreach ($skill in $requiredSkills) {
     $path = Join-Path $pluginPath "skills\$skill\SKILL.md"
     if (-not (Test-Path -LiteralPath $path)) { throw "Generated skill missing: $skill" }

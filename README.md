@@ -29,6 +29,10 @@ scripts/      renderers, validators, credential scanner, and test runner
 tests/        deterministic investigation fixtures
 ```
 
+## CBS source-resolution module
+
+The error-first framework includes a composable [multi-version source resolver](source/references/cbs-source-resolution/README.md) for checkpoint manifests, optional-feature dependencies, payloads and reverse deltas. It compares each requested identity against independently versioned candidates and preserves a separate verification boundary. Synthetic regression cases exercise the logic without modifying Windows.
+
 ## Build and validate
 
 From PowerShell:

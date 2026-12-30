@@ -1,5 +1,5 @@
 {
-  "frameworkVersion": "0.1.0",
+  "frameworkVersion": "0.2.0",
   "skills": [
     {
       "name": "windows-error-triage",
@@ -25,6 +25,11 @@
       "name": "error-routing",
       "description": "Route investigations by exact HRESULT and symbolic identifier to the correct error repository.",
       "source": "methodology/error-routing.md"
+    },
+    {
+      "name": "cbs-source-resolution",
+      "description": "Compare multiple CBS identity versions, artifact types, and nested source candidates without assuming the host or target build is the requested version.",
+      "source": "methodology/cbs-source-resolution.md"
     }
   ]
 }

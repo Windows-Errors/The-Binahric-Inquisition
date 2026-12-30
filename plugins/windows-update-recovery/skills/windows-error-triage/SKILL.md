@@ -3,7 +3,7 @@ name: windows-error-triage
 description: Route and diagnose an exact Windows error identity from evidence before proposing recovery.
 metadata:
   generated-from: methodology/windows-error-triage.md
-  framework-version: 0.1.0
+  framework-version: 0.2.0
 ---
 
 # Windows error triage
@@ -27,6 +27,8 @@ Use an evidence-first workflow for Windows Update, CBS, DISM, Features on Demand
 `0x800F081F` / `CBS_E_SOURCE_MISSING` establishes that CBS could not obtain required content. It does not, by itself, establish whether the missing content is a base package, dependency, language satellite, catalog, manifest, payload stream, or a source-version mismatch.
 
 The investigation must therefore name the exact missing identity and show why the proposed source satisfies it. A package or application name may be recorded as context, but it must not replace the error identity as the routing key.
+
+When CBS identifies missing content, use cbs-source-resolution to keep the versions of each requested artifact and candidate independent. Do not collapse a multi-transaction incident into one global build or package identity.
 
 ## Safety boundary
 

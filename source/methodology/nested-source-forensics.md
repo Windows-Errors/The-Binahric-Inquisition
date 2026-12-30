@@ -20,3 +20,4 @@ candidate source
 8. Do not mount read-write or write to the live servicing store.
 9. Treat an extracted member as evidence of availability, not proof of a supported repair source, until the source contract and post-reboot result support that conclusion.
 
+For multi-version investigations, use cbs-source-resolution to inventory each requested artifact and each candidate separately. Container build, target update build, servicing version and member identity version are not interchangeable.

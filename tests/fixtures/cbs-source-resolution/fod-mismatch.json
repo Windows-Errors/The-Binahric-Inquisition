@@ -1,0 +1,60 @@
+{
+  "caseId": "synthetic-fod-mismatch",
+  "transactions": [
+    {
+      "id": "add-feature",
+      "errorCode": "0x800F081F",
+      "operation": "synthetic servicing transaction",
+      "context": {
+        "installedBuild": "19044.1"
+      },
+      "observations": [
+        {
+          "kind": "feature-dependency",
+          "evidence": "Synthetic observation: feature-dependency"
+        }
+      ],
+      "requests": [
+        {
+          "id": "older-fod",
+          "identity": {
+            "kind": "package",
+            "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+            "token": "0000000000000000",
+            "architecture": "amd64",
+            "language": "neutral",
+            "version": "10.0.19044.1"
+          },
+          "artifactType": "manifest",
+          "artifactPath": "synthetic.mum",
+          "evidence": "Synthetic CBS fixture: older-fod"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "wrong-media",
+      "identity": {
+        "kind": "package",
+        "name": "Microsoft-Windows-Synthetic-Host-FOD-Package",
+        "token": "0000000000000000",
+        "architecture": "amd64",
+        "language": "neutral",
+        "version": "10.0.26100.1"
+      },
+      "artifactType": "manifest",
+      "artifactPath": "synthetic.mum",
+      "evidence": "Synthetic candidate inventory: wrong-media",
+      "containerChain": [
+        "synthetic-checkpoint.msu",
+        "internal.wim",
+        "index 1",
+        "synthetic.mum"
+      ],
+      "presence": "extracted",
+      "sourceBuild": "26100.1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

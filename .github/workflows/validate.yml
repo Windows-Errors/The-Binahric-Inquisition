@@ -20,6 +20,14 @@ jobs:
       - name: Run functional investigation tests
         shell: pwsh
         run: ./scripts/run-functional-tests.ps1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run CBS source-resolution regression tests
+        shell: pwsh
+        run: |
+          python -B -m unittest discover -s tests -p test_cbs_source_resolution.py -v
+          if ($LASTEXITCODE -ne 0) { throw "CBS source-resolution tests failed" }
       - name: Ensure ripgrep is available
         shell: pwsh
         run: |

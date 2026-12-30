@@ -1,0 +1,54 @@
+{
+  "profiles": [
+    {
+      "id": "checkpoint-manifest",
+      "allSignals": ["checkpoint-dependency", "manifest"],
+      "nextEvidence": "Record the checkpoint package state and full missing identities; inventory outer MSUs and nested image members across required versions."
+    },
+    {
+      "id": "feature-dependency",
+      "allSignals": ["feature-dependency"],
+      "nextEvidence": "Record parent capability state, dependency edges and explicit neutral/language/architecture variants. Match the requested identity, not the capability display name."
+    },
+    {
+      "id": "reverse-differential",
+      "allSignals": ["reverse-delta"],
+      "nextEvidence": "Preserve the full component directory identity and exact reverse-delta member. An installed binary or forward delta is not equivalent."
+    },
+    {
+      "id": "missing-payload",
+      "allSignals": ["payload"],
+      "nextEvidence": "Separate missing payload bytes from metadata and any catalog; verify candidate source lineage, hashes and applicability before proposing repair."
+    },
+    {
+      "id": "source-identity-mismatch",
+      "allSignals": ["candidate-mismatch"],
+      "nextEvidence": "Compare rejected candidate dimensions independently; do not overwrite the requested version with the current OS or newest source version."
+    },
+    {
+      "id": "metadata-only",
+      "allSignals": ["reference-only"],
+      "nextEvidence": "Locate and list the actual inner member; MUMX or another reference does not establish that the artifact is present."
+    },
+    {
+      "id": "removal-with-commit",
+      "allSignals": ["removal-and-commit"],
+      "nextEvidence": "Compare before/after capability and dependency state; verify the original missing identity and post-reboot health separately. Causality remains unproven."
+    },
+    {
+      "id": "managed-hotpatch",
+      "allSignals": ["managed-hotpatch"],
+      "nextEvidence": "Record baseline, hotpatch applicability and management policy. Check current official mitigation before escalation; do not bypass enterprise policy."
+    },
+    {
+      "id": "insufficient-identity",
+      "allSignals": ["insufficient-identity"],
+      "nextEvidence": "Request redacted CBS lines identifying the specific missing package/component and artifact before selecting a repair source."
+    },
+    {
+      "id": "conflicting-artifacts",
+      "allSignals": ["conflicting-extracted-hashes"],
+      "nextEvidence": "Stop source selection; investigate provenance, member bytes, catalog/signature and applicability. Do not choose arbitrarily."
+    }
+  ]
+}

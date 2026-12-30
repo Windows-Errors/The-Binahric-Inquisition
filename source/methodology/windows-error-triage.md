@@ -20,6 +20,8 @@ Use an evidence-first workflow for Windows Update, CBS, DISM, Features on Demand
 
 The investigation must therefore name the exact missing identity and show why the proposed source satisfies it. A package or application name may be recorded as context, but it must not replace the error identity as the routing key.
 
+When CBS identifies missing content, use cbs-source-resolution to keep the versions of each requested artifact and candidate independent. Do not collapse a multi-transaction incident into one global build or package identity.
+
 ## Safety boundary
 
 Read-only collection is the default. Protected servicing-store writes, package removal, cache deletion, Setup recovery, and restart are separate authorized operations. A zero command exit before reboot proves acceptance or staging only; it does not prove commit or health.
